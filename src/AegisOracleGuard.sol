@@ -49,7 +49,8 @@ contract AegisOracleGuard {
 
     constructor(address _governanceTimelock, address _sequencerUptimeFeed, bool _isLayer2) {
         if (_governanceTimelock == address(0)) revert AegisUnauthorized();
-        if (_sequencerUptimeFeed == address(0)) revert AegisZeroSequencerFeed();
+        if (_isLayer2 && _sequencerUptimeFeed == address(0)) revert AegisZeroSequencerFeed();
+        isLayer2 = _isLayer2;
         governanceTimelock = _governanceTimelock;
         sequencerUptimeFeed = IAggregatorV3(_sequencerUptimeFeed);
     }
