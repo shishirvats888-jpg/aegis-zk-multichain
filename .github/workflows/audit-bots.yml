@@ -18,7 +18,7 @@ jobs:
       - uses: foundry-rs/foundry-toolchain@v1
       - run: forge install foundry-rs/forge-std --no-commit && forge build
       - run: pip install -q openpyxl pillow slither-analyzer
-      - run: slither src/ --json audit-reports/slither.json || true
+      - run: mkdir -p audit-reports && slither src/ --json audit-reports/slither.json || true
       - run: |
           anvil --port 8545 > /tmp/anvil.log 2>&1 &
           sleep 2
