@@ -55,9 +55,9 @@ export default function AegisMultichainCommandCenter() {
   useEffect(() => {
     async function pollLiveChains() {
       const clients = {
-        base: createPublicClient({ chain: baseSepolia, transport: http(NETWORKS.base.rpc) }),
-        ethereum: createPublicClient({ chain: sepolia, transport: http(NETWORKS.ethereum.rpc) }),
-        arbitrum: createPublicClient({ chain: arbitrumSepolia, transport: http(NETWORKS.arbitrum.rpc) }),
+        base: createPublicClient({ chain: baseSepolia, transport: http(NETWORKS.base.rpc, { batch: true }) }),
+        ethereum: createPublicClient({ chain: sepolia, transport: http(NETWORKS.ethereum.rpc, { batch: true }) }),
+        arbitrum: createPublicClient({ chain: arbitrumSepolia, transport: http(NETWORKS.arbitrum.rpc, { batch: true }) }),
       };
       let total = 0;
       for (const key of ["base", "ethereum", "arbitrum"] as ChainKey[]) {
