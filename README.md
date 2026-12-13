@@ -1,26 +1,45 @@
-> **Created & Architected by Shishir Vats** | Zero-Trust Execution Firewall & Parametric Underwriting for AI Agents
+# AEGIS-ZK v6.0 — Autonomous Agent Zero-Trust Firewall & Hardware TEE Protocol
 
-# AEGIS-ZK (v5.2 Zero-Trust Edition)
-**Cryptographic Execution Guardrail & Parametric Underwriting Protocol for Autonomous AI Agents**
+- **Live Multi-Chain Command Center:** https://frontend-ten-psi-14.vercel.app
+- **2.5-Minute Walkthrough & Exploit Demo:** https://youtu.be/TxIC-lKZmBU
+- **Continuous Security Audit Workbook:** [`audit-reports/AEGIS_SECURITY_AUDIT_LOG.xlsx`](audit-reports/AEGIS_SECURITY_AUDIT_LOG.xlsx)
 
-### 5-Layer Defense-in-Depth Architecture
-- **Layer 0 (`AegisSecurityCouncil.sol`):** 3-of-5 Multi-Sig + 48h public Timelock for `PCR0` upgrades + asymmetric instant Pause Guardian.
-- **Layer 1 (`AegisOracleGuard.sol`):** `zkTLS` `blockhash(N-1)` freshness + live Chainlink sanity feeds + `wstETH.stEthPerToken()` math + L2 Sequencer uptime checks.
-- **Layer 2 (`AegisSessionRegistry.sol` & `sp1-nitro-verifier/`):** AWS Nitro Enclave volatile RAM keys (24h TTL) verified via Succinct SP1 zkVM enforcing strict RFC 8949 canonical CBOR.
-- **Layer 3 (`AegisExecutionHook.sol` & `AegisAccountFactory.sol`):** Atomic `nonce == 0` wallet deployment, EIP-1153 transient reentrancy mutex (`_hookLock`), `delegatecall`/self-call ban, USDT force-zero approvals, and 24h rolling outflow velocity caps.
-- **Layer 4 (`AegisUnderwritingVault.sol`):** ERC-4626 parametric USDC vault with 20% Operator First-Loss Bond, `encumberedLiquidity` accounting, 72h optimistic dispute window, and 10% hard Epoch Drawdown Cap.
+![Real EVM & Slither Security Audit Proof](audit-reports/audit-proof-latest.png)
 
----
+## Live Multi-Chain Deployments (24 Zero-Mock Contracts Across 3 Networks)
 
-### Live Deployment (Base Sepolia Testnet — Chain ID `84532`)
-* **Live Interactive Demo:** https://aegis-zk-v5-1qll.vercel.app/
-* **Author & Architect:** Shishir Vats (Verified on-chain via `PROTOCOL_AUTHOR()`)
-
-| Smart Contract | Live Base Sepolia Address | Explorer |
+### Base Sepolia (Chain ID `84532`)
+| Module | Live Address | Explorer |
 | :--- | :--- | :--- |
-| **AegisSecurityCouncil** | `0xE78947bFfF08E188272D09E4B39Df711c839aC72` | [View on Basescan](https://sepolia.basescan.org/address/0xE78947bFfF08E188272D09E4B39Df711c839aC72) |
-| **AegisOracleGuard** | `0xe2D51995d4236a00E90939F4eEF23b0a85057Fcd` | [View on Basescan](https://sepolia.basescan.org/address/0xe2D51995d4236a00E90939F4eEF23b0a85057Fcd ) |
-| **AegisSessionRegistry** | `0xBf477Eb152fE60Ce819fB6f8163d3321d6A83b61` | [View on Basescan](https://sepolia.basescan.org/address/0xBf477Eb152fE60Ce819fB6f8163d3321d6A83b61) |
-| **AegisExecutionHook** | `0xe5eF2b78e7587aCf709D1419c5155d40826bc8DA` | [View on Basescan](https://sepolia.basescan.org/address/ 0xe5eF2b78e7587aCf709D1419c5155d40826bc8DA) |
-| **AegisAccountFactory** | `0x56FBD96Ab8cFA7D39B54aA7791906CCa432111FE` | [View on Basescan](https://sepolia.basescan.org/address/0x56FBD96Ab8cFA7D39B54aA7791906CCa432111FE) |
-| **AegisUnderwritingVault** | `0x2BD751037b635C54fDF0F613705BEEaa22125887` | [View on Basescan](https://sepolia.basescan.org/address/0x2BD751037b635C54fDF0F613705BEEaa22125887) |
+| `AegisX402PaymentGuard` | `0x3D0C52E8Dbbe9825bbf1e042B02d16DF0C8883e1` | [Verify On-Chain](https://sepolia.basescan.org/address/0x3D0C52E8Dbbe9825bbf1e042B02d16DF0C8883e1) |
+| `AegisCrossChainSessionMirror` | `0x96B33e222caa96e67AFd2eD4125b3B281fC76318` | [Verify On-Chain](https://sepolia.basescan.org/address/0x96B33e222caa96e67AFd2eD4125b3B281fC76318) |
+| `AegisSecurityCouncil` | `0xE17D55D1341471d9E613ccE6fE06561AA9715eA0` | [Verify On-Chain](https://sepolia.basescan.org/address/0xE17D55D1341471d9E613ccE6fE06561AA9715eA0) |
+| `AegisOracleGuard` | `0xD08Ae2c9Fc6c0C1Df2C42bB420d344E0EFFA6D60` | [Verify On-Chain](https://sepolia.basescan.org/address/0xD08Ae2c9Fc6c0C1Df2C42bB420d344E0EFFA6D60) |
+| `AegisSessionRegistry` | `0xb6DA5F3FF5224eafF7bf6A0D0EaB733E40591FaD` | [Verify On-Chain](https://sepolia.basescan.org/address/0xb6DA5F3FF5224eafF7bf6A0D0EaB733E40591FaD) |
+| `AegisExecutionHook` | `0x7673B12d5ec4EC4B26c961206ee498347e2b63a2` | [Verify On-Chain](https://sepolia.basescan.org/address/0x7673B12d5ec4EC4B26c961206ee498347e2b63a2) |
+| `AegisAccountFactory` | `0x43C5e4bD877b1D702f69AA59D5Bfd7cB674ffafF` | [Verify On-Chain](https://sepolia.basescan.org/address/0x43C5e4bD877b1D702f69AA59D5Bfd7cB674ffafF) |
+| `AegisUnderwritingVault` | `0x35f9E54442c5f4CDd0BABf5447222327aD0B6ecF` | [Verify On-Chain](https://sepolia.basescan.org/address/0x35f9E54442c5f4CDd0BABf5447222327aD0B6ecF) |
+
+### Ethereum Sepolia (Chain ID `11155111`)
+| Module | Live Address | Explorer |
+| :--- | :--- | :--- |
+| `AegisX402PaymentGuard` | `0x2bDc6c85b3AD110Ac3122113e5d386Ca76516bcC` | [Verify On-Chain](https://sepolia.etherscan.io/address/0x2bDc6c85b3AD110Ac3122113e5d386Ca76516bcC) |
+| `AegisCrossChainSessionMirror` | `0xa5D9fBa5C78999D5645534478FEbE4B0AC4D442C` | [Verify On-Chain](https://sepolia.etherscan.io/address/0xa5D9fBa5C78999D5645534478FEbE4B0AC4D442C) |
+| `AegisSecurityCouncil` | `0xE78947bFfF08E188272D09E4B39Df711c839aC72` | [Verify On-Chain](https://sepolia.etherscan.io/address/0xE78947bFfF08E188272D09E4B39Df711c839aC72) |
+| `AegisOracleGuard` | `0xe2D51995d4236a00E90939F4eEF23b0a85057Fcd` | [Verify On-Chain](https://sepolia.etherscan.io/address/0xe2D51995d4236a00E90939F4eEF23b0a85057Fcd) |
+| `AegisSessionRegistry` | `0xBf477Eb152fE60Ce819fB6f8163d3321d6A83b61` | [Verify On-Chain](https://sepolia.etherscan.io/address/0xBf477Eb152fE60Ce819fB6f8163d3321d6A83b61) |
+| `AegisExecutionHook` | `0xe5eF2b78e7587aCf709D1419c5155d40826bc8DA` | [Verify On-Chain](https://sepolia.etherscan.io/address/0xe5eF2b78e7587aCf709D1419c5155d40826bc8DA) |
+| `AegisAccountFactory` | `0x56FBD96Ab8cfA7D39B54aA7791906CCa432111FE` | [Verify On-Chain](https://sepolia.etherscan.io/address/0x56FBD96Ab8cfA7D39B54aA7791906CCa432111FE) |
+| `AegisUnderwritingVault` | `0x2BD751037b635C54fDF0F613705BEEaa22125887` | [Verify On-Chain](https://sepolia.etherscan.io/address/0x2BD751037b635C54fDF0F613705BEEaa22125887) |
+
+### Arbitrum Sepolia (Chain ID `421614`)
+| Module | Live Address | Explorer |
+| :--- | :--- | :--- |
+| `AegisX402PaymentGuard` | `0x2bDc6c85b3AD110Ac3122113e5d386Ca76516bcC` | [Verify On-Chain](https://sepolia.arbiscan.io/address/0x2bDc6c85b3AD110Ac3122113e5d386Ca76516bcC) |
+| `AegisCrossChainSessionMirror` | `0xa5D9fBa5C78999D5645534478FEbE4B0AC4D442C` | [Verify On-Chain](https://sepolia.arbiscan.io/address/0xa5D9fBa5C78999D5645534478FEbE4B0AC4D442C) |
+| `AegisSecurityCouncil` | `0xE78947bFfF08E188272D09E4B39Df711c839aC72` | [Verify On-Chain](https://sepolia.arbiscan.io/address/0xE78947bFfF08E188272D09E4B39Df711c839aC72) |
+| `AegisOracleGuard` | `0xe2D51995d4236a00E90939F4eEF23b0a85057Fcd` | [Verify On-Chain](https://sepolia.arbiscan.io/address/0xe2D51995d4236a00E90939F4eEF23b0a85057Fcd) |
+| `AegisSessionRegistry` | `0xBf477Eb152fE60Ce819fB6f8163d3321d6A83b61` | [Verify On-Chain](https://sepolia.arbiscan.io/address/0xBf477Eb152fE60Ce819fB6f8163d3321d6A83b61) |
+| `AegisExecutionHook` | `0xe5eF2b78e7587aCf709D1419c5155d40826bc8DA` | [Verify On-Chain](https://sepolia.arbiscan.io/address/0xe5eF2b78e7587aCf709D1419c5155d40826bc8DA) |
+| `AegisAccountFactory` | `0x56FBD96Ab8cfA7D39B54aA7791906CCa432111FE` | [Verify On-Chain](https://sepolia.arbiscan.io/address/0x56FBD96Ab8cfA7D39B54aA7791906CCa432111FE) |
+| `AegisUnderwritingVault` | `0x2BD751037b635C54fDF0F613705BEEaa22125887` | [Verify On-Chain](https://sepolia.arbiscan.io/address/0x2BD751037b635C54fDF0F613705BEEaa22125887) |

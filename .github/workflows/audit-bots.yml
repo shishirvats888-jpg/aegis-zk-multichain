@@ -27,6 +27,6 @@ jobs:
       - run: |
           git config user.name "AEGIS Audit Bot"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add audit-reports/
+          cp audit-reports/AEGIS_SECURITY_AUDIT_LOG.xlsx audit-reports/audit-proof-latest.png frontend/public/ && git add audit-reports/ frontend/public/
           git commit -m "chore(audit): update real EVM Excel report and proof PNG" || exit 0
           git push
