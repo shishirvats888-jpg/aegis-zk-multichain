@@ -1,0 +1,55 @@
+name: Deploy AEGIS-ZK v6.0 Multi-Chain (Zero Mocks)
+
+on:
+  workflow_dispatch:
+    inputs:
+      network:
+        description: Target Verified Network
+        required: true
+        type: choice
+        options:
+          - arbitrum-sepolia
+          - ethereum-sepolia
+          - base-sepolia
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Install forge-std
+        run: forge install foundry-rs/forge-std --no-commit
+
+      - name: Broadcast Zero-Mock AEGIS-ZK v6.0 Deployment
+        env:
+          RAW_KEY: ${{ secrets.DEPLOYER_PRIVATE_KEY }}
+          ENTRYPOINT_ADDRESS: "0x0000000071727De22E5E9d8BAf0edAc6f37da032"
+          SP1_VERIFIER_ADDRESS: "0x397A5f7f3dBd538f23DE225B51f532c34448dA9B"
+          USDC_ADDRESS: ${{ github.event.inputs.network == 'arbitrum-sepolia' && '0x75faf114eafb1BDbe2F0316DF893fd58CE46AA4d' || github.event.inputs.network == 'ethereum-sepolia' && '0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238' || '0x036CbD53842c5426634e7929541eC2318f3dCF7e' }}
+          PAYMASTER_ADDRESS: ${{ secrets.PAYMASTER_ADDRESS }}
+          SEQUENCER_UPTIME_FEED: ${{ github.event.inputs.network == 'base-sepolia' && secrets.SEQUENCER_UPTIME_FEED || '0x0000000000000000000000000000000000000000' }}
+          MAX_ALLOWED_GAS_PRICE: ${{ secrets.MAX_ALLOWED_GAS_PRICE }}
+          INITIAL_PCR0_HIGH: ${{ secrets.INITIAL_PCR0_HIGH }}
+          INITIAL_PCR0_LOW: ${{ secrets.INITIAL_PCR0_LOW }}
+          NITRO_VKEY: ${{ secrets.NITRO_VKEY }}
+          GUARDIAN_1: ${{ secrets.GUARDIAN_1 }}
+          GUARDIAN_2: ${{ secrets.GUARDIAN_2 }}
+          GUARDIAN_3: ${{ secrets.GUARDIAN_3 }}
+          GUARDIAN_4: ${{ secrets.GUARDIAN_4 }}
+          GUARDIAN_5: ${{ secrets.GUARDIAN_5 }}
+        run: |
+          export PRIVATE_KEY="0x${RAW_KEY#0x}"
+          if [ "${{ github.event.inputs.network }}" = "arbitrum-sepolia" ]; then
+            RPC="https://sepolia-rollup.arbitrum.io/rpc"
+          elif [ "${{ github.event.inputs.network }}" = "ethereum-sepolia" ]; then
+            RPC="https://ethereum-sepolia-rpc.publicnode.com"
+          else
+            RPC="https://sepolia.base.org"
+          fi
+          forge script script/DeployAegisMultichain.s.sol:DeployAegisMultichain --rpc-url "$RPC" --broadcast -vvv
