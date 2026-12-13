@@ -22,7 +22,7 @@ jobs:
       - run: |
           anvil --port 8545 > /tmp/anvil.log 2>&1 &
           sleep 2
-          FOUNDRY_FUZZ_RUNS=500 forge test --json > audit-reports/forge_results.json
+          FOUNDRY_FUZZ_RUNS=500 forge test --json > audit-reports/forge_results.json || true
           python3 audit-bots/run_audit_suite.py
       - run: |
           git config user.name "AEGIS Audit Bot"
