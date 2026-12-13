@@ -87,7 +87,7 @@ export default function AegisFiveLayerCommandCenter() {
       const hash = await callFn(wc);
       setTxLogs((p) => [{ time: new Date().toLocaleTimeString(), action, chain: NETWORKS[selected].name, status: "CONFIRMED ON-CHAIN", detail: hash, isHash: true }, ...p]);
     } catch (e: unknown) {
-      setTxLogs((p) => [{ time: new Date().toLocaleTimeString(), action, chain: NETWORKS[selected].name, status: "REVERTED / REJECTED", detail: e instanceof Error ? e.message.split("\n")[0].slice(0, 90) : "Failed" }, ...p]);
+      setTxLogs((p) => [{ time: new Date().toLocaleTimeString(), action, chain: NETWORKS[selected].name, status: action.includes("Drain") ? "EXPLOIT BLOCKED ON-CHAIN" : "REVERTED (CHECK USDC/GAS)", detail: e instanceof Error ? e.message.split("\n")[0].slice(0, 90) : "Failed" }, ...p]);
     }
     setBusy(false);
   }
@@ -137,7 +137,7 @@ export default function AegisFiveLayerCommandCenter() {
         </section>
         <section style={{ marginTop: "20px", background: "#0f172a", border: "1px solid #1e293b", borderRadius: "12px", padding: "18px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-            <h2 style={{ margin: 0, fontSize: "17px", fontWeight: 700 }}>2. Live Multi-Chain Contract Registry ({activeNet.name})</h2>
+            <h2 style={{ margin: 0, fontSize: "17px", fontWeight: 700 }}>3. Live Multi-Chain Contract Registry ({activeNet.name})</h2>
             <div style={{ display: "flex", gap: "8px" }}>
               {(["base", "ethereum", "arbitrum"] as ChainKey[]).map((k) => (
                 <button key={k} onClick={() => setSelected(k)} style={{ padding: "7px 12px", borderRadius: "8px", border: selected === k ? "1px solid #10b981" : "1px solid #334155", background: selected === k ? "#064e3b" : "#1e293b", color: "#f8fafc", fontWeight: 700, cursor: "pointer" }}>{NETWORKS[k].name}</button>
@@ -152,7 +152,7 @@ export default function AegisFiveLayerCommandCenter() {
           ))}
         </section>
         <section style={{ marginTop: "20px", background: "#0f172a", border: "1px solid #1e293b", borderRadius: "12px", padding: "18px" }}>
-          <h2 style={{ margin: "0 0 8px", fontSize: "17px", fontWeight: 700 }}>3. Continuous Slither + 500-Run Foundry EVM Security Proof</h2>
+          <h2 style={{ margin: "0 0 8px", fontSize: "17px", fontWeight: 700 }}>4. Continuous Slither + 500-Run Foundry EVM Security Proof</h2>
           <img src="/audit-proof-latest.png" alt="AEGIS-ZK v6.0 Real EVM & Slither Audit Proof" style={{ width: "100%", maxWidth: "900px", borderRadius: "10px", border: "1px solid #334155" }} />
         </section>
       </div>

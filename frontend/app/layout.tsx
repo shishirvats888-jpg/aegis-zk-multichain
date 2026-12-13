@@ -1,7 +1,7 @@
 import React from 'react';
 
 export const metadata = {
-  title: 'AEGIS-ZK (v5.2) — Created by Shishir Vats',
+  title: 'AEGIS-ZK (v6.0 Multi-Chain) — Created by Shishir Vats',
   description: 'Zero-Trust Cryptographic Execution Firewall & Parametric Underwriting for AI Agents',
 };
 
