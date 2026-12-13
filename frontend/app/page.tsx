@@ -1,4 +1,5 @@
 "use client";
+import { AgenticWarRoom } from "./AgenticWarRoom";
 import React, { useEffect, useState } from "react";
 import { createPublicClient, createWalletClient, custom, http, parseAbi, formatEther, formatUnits, parseUnits, keccak256, toHex } from "viem";
 import { baseSepolia, sepolia, arbitrumSepolia } from "viem/chains";
@@ -132,6 +133,7 @@ export default function AegisFiveLayerCommandCenter() {
               <strong style={{ color: "#34d399" }}>[{l.status}]</strong> {l.action} ({l.chain} • {l.time}) — {l.isHash ? <a href={`${activeNet.explorer}/tx/${l.detail}`} target="_blank" rel="noreferrer" style={{ color: "#38bdf8", fontFamily: "monospace" }}>{l.detail} ↗</a> : <span style={{ color: "#94a3b8" }}>{l.detail}</span>}
             </div>
           ))}
+        <AgenticWarRoom busy={busy} onFireAttack={() => runMetaMaskTx("Prompt Injection x402 Drain Revert", (wc) => wc.writeContract({ account: wallet!, chain: chainMap[selected], address: c.AegisX402PaymentGuard, abi: X402_ABI, functionName: "settleX402Invoice", args: [(layers.predictedAcct || wallet!) as `0x${string}`, "0x000000000000000000000000000000000000dEaD", BigInt(100_000_000_000), keccak256(toHex("CHALLENGE_402"))] }))} />
         </section>
         <section style={{ marginTop: "20px", background: "#0f172a", border: "1px solid #1e293b", borderRadius: "12px", padding: "18px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
