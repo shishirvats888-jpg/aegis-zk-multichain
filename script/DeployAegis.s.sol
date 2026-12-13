@@ -48,7 +48,7 @@ contract DeployAegis is Script {
         vm.startBroadcast(deployerKey);
 
         AegisSecurityCouncil council = new AegisSecurityCouncil(guardians);
-        AegisOracleGuard oracleGuard = new AegisOracleGuard(address(council), sequencerUptimeFeed);
+        AegisOracleGuard oracleGuard = new AegisOracleGuard(address(council), sequencerUptimeFeed, true);
         AegisSessionRegistry registry = new AegisSessionRegistry(
             sp1Gateway,
             nitroVKey,

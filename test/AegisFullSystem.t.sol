@@ -142,7 +142,7 @@ contract AegisFullSystemTest is Test {
         router = new TestDexRouter();
 
         council = new AegisSecurityCouncil(guardians);
-        oracleGuard = new AegisOracleGuard(address(council), address(sequencerFeed));
+        oracleGuard = new AegisOracleGuard(address(council), address(sequencerFeed), true);
         registry = new AegisSessionRegistry(
             address(sp1Gateway),
             nitroVKey,
