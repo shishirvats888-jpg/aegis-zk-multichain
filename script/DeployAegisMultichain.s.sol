@@ -50,7 +50,7 @@ contract DeployAegisMultichain is Script {
         vm.startBroadcast(deployerKey);
 
         AegisSecurityCouncil council = new AegisSecurityCouncil(guardians);
-        AegisOracleGuard oracleGuard = new AegisOracleGuard(address(council), sequencerUptimeFeed, block.chainid == 84532 || block.chainid == 421614);
+        AegisOracleGuard oracleGuard = new AegisOracleGuard(address(council), sequencerUptimeFeed, block.chainid == 8453 || block.chainid == 42161);
         AegisSessionRegistry registry = new AegisSessionRegistry(
             sp1Gateway,
             nitroVKey,
