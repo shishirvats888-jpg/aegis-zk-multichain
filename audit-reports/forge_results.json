@@ -1,0 +1,1 @@
+{"test/AegisFullSystem.t.sol:AegisFullSystemTest":{"duration":"992µs 347ns","test_results":{"setUp()":{"status":"Failure","reason":"AegisUnauthorizedFactoryBinder()","counterexample":null,"logs":[],"decoded_logs":[],"kind":{"Unit":{"gas":0}},"traces":[],"labeled_addresses":{},"duration":"0s","breakpoints":{},"gas_snapshots":{}}},"warnings":[]}}
