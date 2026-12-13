@@ -85,8 +85,8 @@ contract DeployAegisMultichain is Script {
             address(council)
         );
 
-        AegisX402PaymentGuard x402Guard = new AegisX402PaymentGuard(usdc, governanceTimelock);
-        AegisCrossChainSessionMirror sessionMirror = new AegisCrossChainSessionMirror(governanceTimelock, address(council), address(registry));
+        AegisX402PaymentGuard x402Guard = new AegisX402PaymentGuard(usdcToken, address(council));
+        AegisCrossChainSessionMirror sessionMirror = new AegisCrossChainSessionMirror(address(council), address(council), address(registry));
         console.log("AegisX402PaymentGuard:", address(x402Guard));
         console.log("AegisCrossChainSessionMirror:", address(sessionMirror));
         vm.stopBroadcast();
