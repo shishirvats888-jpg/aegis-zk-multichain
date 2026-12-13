@@ -135,7 +135,7 @@ contract AegisExecutionHook {
     }
 
     function setAccountFactory(address _factory) external {
-        if (msg.sender != governanceTimelock && tx.origin != initialDeployer) revert AegisUnauthorizedGuardian();
+        if (msg.sender != governanceTimelock && tx.origin != initialDeployer) revert AegisUnauthorized();
         if (_factory == address(0)) revert AegisZeroAddress();
         if (address(accountFactory) != address(0)) revert AegisFactoryAlreadyBound();
         accountFactory = IAegisAccountFactory(_factory);
