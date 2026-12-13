@@ -24,4 +24,9 @@ jobs:
           sleep 2
           FOUNDRY_FUZZ_RUNS=500 forge test --json > audit-reports/forge_results.json
           python3 audit-bots/run_audit_suite.py
-      - run: git config user.name "AEGIS Audit Bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && git add audit-reports/ && (git commit -m "chore(audit): update real EVM Excel report and proof PNG" || exit 0) && git push
+      - run: |
+          git config user.name "AEGIS Audit Bot"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add audit-reports/
+          git commit -m "chore(audit): update real EVM Excel report and proof PNG" || exit 0
+          git push
