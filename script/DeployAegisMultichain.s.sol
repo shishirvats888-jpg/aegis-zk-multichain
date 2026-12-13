@@ -79,8 +79,8 @@ contract DeployAegisMultichain is Script {
             deployer,
             0.001 ether
         );
-        AegisUnderwritingVault hook.setAccountFactory(address(factory));
-        vault = new AegisUnderwritingVault(
+        hook.setAccountFactory(address(factory));
+        AegisUnderwritingVault vault = new AegisUnderwritingVault(
             usdcToken,
             address(council),
             address(council)
